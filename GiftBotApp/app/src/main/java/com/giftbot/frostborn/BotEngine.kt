@@ -49,7 +49,7 @@ object BotEngine {
         if (tpl == null) tpl = loadTemplates(ctx) ?: return "Нет button.png/gift_item.png"
         running = true
         thread = Thread {
-            try { loop() } catch (_: InterruptedException) { } catch (e: Exception) { Log.e("GiftBot", "crash", e) }
+            try { loop() } catch (e: InterruptedException) { } catch (e: Exception) { Log.e("GiftBot", "crash", e) }
             running = false; status("Остановлен")
         }.also { it.isDaemon = true; it.start() }
         return null
@@ -232,7 +232,7 @@ object BotEngine {
             val rgb = Mat(); Imgproc.cvtColor(rgba, rgb, Imgproc.COLOR_RGBA2RGB)
             val small = Mat(); Imgproc.resize(rgb, small, Size(), Config.DS, Config.DS, Imgproc.INTER_AREA)
             rgba.release(); rgb.release(); small
-        } catch (_: Exception) { null }
+        } catch (e: Exception) { null }
         val take = load("button.png") ?: return null
         val gift = load("gift_item.png") ?: return null
         return Tpl(take, gift, load("inv_item.png"), load("use_button.png"), load("inv_tab.png"), load("inventory_btn.png"))
