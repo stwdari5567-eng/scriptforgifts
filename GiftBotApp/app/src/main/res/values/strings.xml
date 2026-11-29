@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Gift Bot</string>
+    <string name="service_desc">Нужен, чтобы бот мог нажимать на экран и двигать джойстик в игре.</string>
+</resources>
