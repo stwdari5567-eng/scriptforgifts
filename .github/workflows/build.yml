@@ -20,10 +20,18 @@ jobs:
       - name: Build APK
         run: |
           F=$(find . -name settings.gradle.kts -not -path './.git/*' | head -1)
-          if [ -z "$F" ]; then echo "settings.gradle.kts не е намерен. Файлове в хранилището:"; ls -R | head -80; exit 1; fi
+          if [ -z "$F" ]; then echo "::error::settings.gradle.kts не е намерен"; ls -R | head -80; exit 1; fi
           cd "$(dirname "$F")"
-          echo "Проектът е в: $(pwd)"
-          gradle assembleDebug --no-daemon
+          LOG="$GITHUB_WORKSPACE/build.log"
+          set +e
+          gradle assembleDebug --no-daemon > "$LOG" 2>&1
+          CODE=$?
+          set -e
+          tail -n 60 "$LOG"
+          if [ $CODE -ne 0 ]; then
+            grep -E '^e: |What went wrong|error:|Execution failed|Could not|Caused by' -A2 "$LOG" | head -40 | while IFS= read -r l; do echo "::error::$l"; done
+            exit $CODE
+          fi
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/out/"
       - uses: actions/upload-artifact@v4
