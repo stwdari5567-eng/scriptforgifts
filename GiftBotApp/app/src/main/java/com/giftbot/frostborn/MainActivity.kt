@@ -29,7 +29,7 @@ class MainActivity : Activity() {
 
         root.addView(Button(this).apply {
             text = "▶  СТАРТ"; textSize = 22f
-            setOnClickListener { onStart() }
+            setOnClickListener { onStartClicked() }
         })
         root.addView(Button(this).apply {
             text = "■  СТОП"; textSize = 22f
@@ -47,7 +47,7 @@ class MainActivity : Activity() {
     }
 
     /** Нажал СТАРТ -> (разрешения при необходимости) -> приложение сворачивается -> бот стартует через 5 с. */
-    private fun onStart() {
+    private fun onStartClicked() {
         if (BotAccessibilityService.instance == null) {
             Toast.makeText(this, "Включи Gift Bot в разделе «Доступность», потом снова СТАРТ", Toast.LENGTH_LONG).show()
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); return
